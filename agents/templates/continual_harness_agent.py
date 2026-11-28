@@ -361,7 +361,7 @@ class ContinualHarness(Agent):
                 if op == "add":
                     title = args.get("title") or ""
                     body = args.get("body") or ""
-                    tags = list(args.get("tags") or [])
+                    tags = _optional_str_list_arg(args, "tags") or []
                     entry = self.memory.add(
                         title=title,
                         body=body,
@@ -406,7 +406,7 @@ class ContinualHarness(Agent):
                         entry_id,
                         title=args.get("title"),
                         body=args.get("body"),
-                        tags=list(args["tags"]) if "tags" in args else None,
+                        tags=_optional_str_list_arg(args, "tags"),
                         confidence=args.get("confidence"),
                     )
                     if edited is None:
@@ -457,7 +457,7 @@ class ContinualHarness(Agent):
                     name = args.get("name") or ""
                     description = args.get("description") or ""
                     code = args.get("code") or ""
-                    tags = list(args.get("tags") or [])
+                    tags = _optional_str_list_arg(args, "tags") or []
                     entry = self.skills.add(
                         name=name, description=description, code=code, tags=tags
                     )
@@ -524,7 +524,7 @@ class ContinualHarness(Agent):
                         name=args.get("name"),
                         description=args.get("description"),
                         code=args.get("code"),
-                        tags=list(args["tags"]) if "tags" in args else None,
+                        tags=_optional_str_list_arg(args, "tags"),
                     )
                     if edited is None:
                         return {
